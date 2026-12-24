@@ -2,6 +2,7 @@
   "name": "topicbin",
   "description": "Save tabs into topics with notes, tags and deadlines, and close them. Pick them up later. Everything stays on your device.",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

@@ -43,9 +43,13 @@ What you can do
 
 Private by design
 Everything stays in your browser, on your device. No account, no servers, no analytics. Topicbin only sees a tab when you click its icon, use its shortcut or its right-click menu, so it installs without any permission warnings.
+
+The source code is open, so you can check this yourself: https://github.com/antonrd/topicbin
 ```
 
-**Homepage / support URL:** optional. Leave empty, or use the privacy policy page.
+**Homepage URL:** https://github.com/antonrd/topicbin
+
+**Support URL:** https://github.com/antonrd/topicbin/issues
 
 ## Privacy practices
 

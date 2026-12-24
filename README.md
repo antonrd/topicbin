@@ -116,3 +116,7 @@ tests/                 unit tests
 - Capture the YouTube timestamp when saving
 - Topic suggestions
 - Chrome Web Store release
+
+## License
+
+[MIT](LICENSE)
