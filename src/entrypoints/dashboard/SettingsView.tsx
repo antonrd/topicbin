@@ -153,7 +153,7 @@ function Topics({ topics }: { topics: Topic[] }) {
   return (
     <Section
       title="Topics"
-      description="Buckets for your tasks. When you delete a topic, you choose whether its pages move to another topic or are deleted with it."
+      description="Group your pages by subject or project. When you delete a topic, you choose whether its pages move to another topic or are deleted with it."
     >
       <ul className="space-y-2">
         {topics.map((t, i) => (
@@ -393,7 +393,7 @@ function Data({ settings }: { settings: Settings }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tabbucket-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `topicbin-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }

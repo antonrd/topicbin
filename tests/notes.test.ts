@@ -1,6 +1,6 @@
 import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
-import { db, TabBucketDB } from '@/lib/db';
+import { db, TopicbinDB } from '@/lib/db';
 import { exportData, parseImport } from '@/lib/exportImport';
 import { addNote, deleteNote, restoreNote, updateNote } from '@/lib/notes';
 import { listTopics, saveTask, taskSearchText } from '@/lib/tasks';
@@ -76,7 +76,7 @@ describe('notes journal', () => {
 
 describe('migrating the old single note', () => {
   it('moves v2 `note` to `intention` and adds an empty journal', async () => {
-    const name = 'tabbucket-notes-migration-test';
+    const name = 'topicbin-notes-migration-test';
     const v2 = new Dexie(name);
     v2.version(1).stores({ tasks: 'id', topics: 'id, order' });
     v2.version(2).stores({
@@ -89,7 +89,7 @@ describe('migrating the old single note', () => {
     ]);
     v2.close();
 
-    const v3 = new TabBucketDB(name);
+    const v3 = new TopicbinDB(name);
     const withNote = await v3.tasks.get('with');
     expect(withNote).toMatchObject({ intention: 'watch with team', notes: [] });
     expect(withNote).not.toHaveProperty('note');

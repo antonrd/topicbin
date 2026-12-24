@@ -94,8 +94,8 @@ export function TaskViews({
   // The Topics view always shows its columns, so new (empty) topics are visible too.
   if (tasks.length === 0 && mode !== 'topics') {
     return (
-      <EmptyState title="Your bucket is empty">
-        Click the TabBucket icon or press <span className="kbd">Alt</span>+
+      <EmptyState title="Nothing saved yet">
+        Click the Topicbin icon or press <span className="kbd">Alt</span>+
         <span className="kbd">Shift</span>+<span className="kbd">S</span> on any tab to save it
         here.
       </EmptyState>

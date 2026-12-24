@@ -16,9 +16,7 @@ export async function setBadgeCount(count: number) {
   });
   await browser.action.setTitle({
     title:
-      count === 0
-        ? 'Save this tab to TabBucket'
-        : `Save this tab to TabBucket (${count} to review)`,
+      count === 0 ? 'Save this tab to Topicbin' : `Save this tab to Topicbin (${count} to review)`,
   });
 }
 

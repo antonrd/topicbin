@@ -1,6 +1,6 @@
 {
-  "name": "tabbucket",
-  "description": "Turn open tabs into organised tasks: save & close, prioritise, triage stale ones.",
+  "name": "topicbin",
+  "description": "Save tabs into topics with notes, tags and deadlines, and close them. Pick them up later. Everything stays on your device.",
   "private": true,
   "version": "0.1.0",
   "type": "module",

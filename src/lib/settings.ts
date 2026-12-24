@@ -2,7 +2,7 @@ import { storage } from 'wxt/utils/storage';
 import type { Settings } from './types';
 
 export const DEFAULT_SETTINGS: Settings = {
-  // Off by default: TabBucket works as a plain organiser; age-based review is opt-in.
+  // Off by default: Topicbin works as a plain organiser; age-based review is opt-in.
   staleAfterDays: null,
   defaultPriority: 2,
   closeTabAfterSave: true,

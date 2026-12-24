@@ -9,22 +9,23 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
     plugins: [tailwindcss()],
-    define: { __TABBUCKET_E2E__: JSON.stringify(!!process.env.TABBUCKET_E2E) },
+    define: { __TOPICBIN_E2E__: JSON.stringify(!!process.env.TOPICBIN_E2E) },
   }),
   manifest: {
-    name: 'TabBucket',
+    name: 'Topicbin',
+    // Also the store's summary line (at most 132 characters).
     description:
-      'Turn open tabs into organised tasks: save & close, prioritise, and triage the stale ones.',
+      'Save tabs into topics with notes, tags and deadlines, and close them. Pick them up later. Everything stays on your device.',
     // No install warnings: `activeTab` gives access to the current tab only when the user clicks
-    // the icon, presses a TabBucket shortcut or uses its context menu. Browser tests open the popup
-    // as a normal tab (no activeTab), so only their build (TABBUCKET_E2E=1) adds `tabs`.
+    // the icon, presses a Topicbin shortcut or uses its context menu. Browser tests open the popup
+    // as a normal tab (no activeTab), so only their build (TOPICBIN_E2E=1) adds `tabs`.
     permissions: [
       'activeTab',
       'storage',
       'unlimitedStorage',
       'contextMenus',
       'alarms',
-      ...(process.env.TABBUCKET_E2E ? ['tabs'] : []),
+      ...(process.env.TOPICBIN_E2E ? ['tabs'] : []),
     ],
     commands: {
       _execute_action: {
@@ -33,11 +34,11 @@ export default defineConfig({
       },
       'quick-save': {
         suggested_key: { default: 'Alt+Shift+Q' },
-        description: 'Save the current tab and close it (or open it in TabBucket if already saved)',
+        description: 'Save the current tab and close it (or open it in Topicbin if already saved)',
       },
       'open-dashboard': {
         suggested_key: { default: 'Alt+Shift+D' },
-        description: 'Open the TabBucket dashboard',
+        description: 'Open the Topicbin dashboard',
       },
     },
   },

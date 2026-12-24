@@ -6,8 +6,12 @@ import type { Note, Settings, Task, Topic } from './types';
 /** v2 added `Task.tags`; v3 renamed `note` to `intention` and added `notes`. Older files are still accepted. */
 export const EXPORT_SCHEMA_VERSION = 3;
 
+const APP_ID = 'topicbin';
+/** Files exported before the extension was renamed from TabBucket. */
+const LEGACY_APP_IDS = ['tabbucket'];
+
 export interface ExportFile {
-  app: 'tabbucket';
+  app: typeof APP_ID;
   schemaVersion: number;
   exportedAt: string;
   topics: Topic[];
@@ -18,7 +22,7 @@ export interface ExportFile {
 export async function exportData(settings?: Partial<Settings>): Promise<ExportFile> {
   const [topics, tasks] = await Promise.all([db.topics.toArray(), db.tasks.toArray()]);
   return {
-    app: 'tabbucket',
+    app: APP_ID,
     schemaVersion: EXPORT_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     topics,
@@ -48,11 +52,15 @@ export function parseImport(json: string): ExportFile {
   } catch {
     throw new Error('The file is not valid JSON.');
   }
-  if (!isObject(data) || data.app !== 'tabbucket') {
-    throw new Error('This is not a TabBucket export file.');
+  if (
+    !isObject(data) ||
+    typeof data.app !== 'string' ||
+    (data.app !== APP_ID && !LEGACY_APP_IDS.includes(data.app))
+  ) {
+    throw new Error('This is not a Topicbin export file.');
   }
   if (typeof data.schemaVersion !== 'number' || data.schemaVersion > EXPORT_SCHEMA_VERSION) {
-    throw new Error('This export was made by a newer version of TabBucket.');
+    throw new Error('This export was made by a newer version of Topicbin.');
   }
   if (!Array.isArray(data.topics) || !Array.isArray(data.tasks)) {
     throw new Error('The export file is missing topics or tasks.');
@@ -82,7 +90,7 @@ export function parseImport(json: string): ExportFile {
     }));
 
   return {
-    app: 'tabbucket',
+    app: APP_ID,
     schemaVersion: data.schemaVersion,
     exportedAt: String(data.exportedAt ?? ''),
     topics,

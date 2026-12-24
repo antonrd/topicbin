@@ -57,6 +57,18 @@ describe('export / import', () => {
     expect(await db.topics.count()).toBe(8); // 4 fresh defaults + 4 imported (different ids)
   });
 
+  it('exports as Topicbin and still accepts files from before the rename (TabBucket)', async () => {
+    expect((await exportData()).app).toBe('topicbin');
+    const legacy = {
+      app: 'tabbucket',
+      schemaVersion: 3,
+      exportedAt: '',
+      topics: [{ id: 't1', name: 'One', color: '#000', order: 0 }],
+      tasks: [],
+    };
+    expect(parseImport(JSON.stringify(legacy)).app).toBe('topicbin');
+  });
+
   it('moves orphaned tasks to the first topic', () => {
     const file = {
       app: 'tabbucket',
@@ -70,7 +82,7 @@ describe('export / import', () => {
 
   it.each([
     ['not json', 'not valid JSON'],
-    [JSON.stringify({ app: 'other' }), 'not a TabBucket export'],
+    [JSON.stringify({ app: 'other' }), 'not a Topicbin export'],
     [
       JSON.stringify({ app: 'tabbucket', schemaVersion: 99, topics: [], tasks: [] }),
       'newer version',

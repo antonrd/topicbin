@@ -94,7 +94,7 @@ export function TopicPage({
         <EmptyState title={closed?.length ? 'No open pages' : 'No pages yet'}>
           <p>
             {closed?.length ? 'Everything saved here is done or discarded. ' : ''}When you find
-            something useful for this topic, click the TabBucket icon (or press{' '}
+            something useful for this topic, click the Topicbin icon (or press{' '}
             <span className="kbd">Alt</span>+<span className="kbd">Shift</span>+
             <span className="kbd">S</span>) and pick <strong>{topic.name}</strong>.
           </p>

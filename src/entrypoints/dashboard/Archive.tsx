@@ -132,11 +132,7 @@ export function Archive({ topics }: { topics: Topic[] }) {
                 className="btn btn-sm"
                 onClick={async () => {
                   const { merged } = await setStatus([t.id], 'open');
-                  toast(
-                    merged
-                      ? 'Merged into the open entry for the same page'
-                      : 'Restored to your bucket',
-                  );
+                  toast(merged ? 'Merged into the open entry for the same page' : 'Restored');
                 }}
               >
                 Restore

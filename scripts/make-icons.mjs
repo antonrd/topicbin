@@ -31,8 +31,10 @@ function inRoundedSquare(x, y, r = 0.22) {
   return Math.hypot(x - cx, y - cy) <= r;
 }
 
-function render(size) {
+/** `pad` is transparent margin in pixels on each side (the artwork fills the rest). */
+function render(size, pad = 0) {
   const ss = 4;
+  const art = size - 2 * pad;
   const rows = [];
   for (let y = 0; y < size; y++) {
     const row = [0]; // filter: none
@@ -41,8 +43,9 @@ function render(size) {
       let fg = 0;
       for (let sy = 0; sy < ss; sy++) {
         for (let sx = 0; sx < ss; sx++) {
-          const u = (x + (sx + 0.5) / ss) / size;
-          const v = (y + (sy + 0.5) / ss) / size;
+          const u = (x - pad + (sx + 0.5) / ss) / art;
+          const v = (y - pad + (sy + 0.5) / ss) / art;
+          if (u < 0 || u > 1 || v < 0 || v > 1) continue;
           if (!inRoundedSquare(u, v)) continue;
           bg++;
           if (SEGMENTS.some((s) => distToSegment(u, v, s) <= STROKE / 2)) fg++;
@@ -95,4 +98,9 @@ function png(size, raw) {
 
 mkdirSync('public/icon', { recursive: true });
 for (const size of SIZES) writeFileSync(`public/icon/${size}.png`, render(size));
-console.log(`Wrote ${SIZES.map((s) => `public/icon/${s}.png`).join(', ')}`);
+// The Chrome Web Store wants 96×96 artwork centred in a 128×128 image with transparent padding.
+mkdirSync('store', { recursive: true });
+writeFileSync('store/icon-128.png', render(128, 16));
+console.log(
+  `Wrote ${SIZES.map((s) => `public/icon/${s}.png`).join(', ')} and store/icon-128.png`,
+);

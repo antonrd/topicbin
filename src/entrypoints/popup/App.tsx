@@ -146,7 +146,7 @@ export default function App() {
 
   const header = (
     <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-800">
-      <span className="text-sm font-semibold">TabBucket</span>
+      <span className="text-sm font-semibold">Topicbin</span>
       <button
         type="button"
         className="text-xs text-indigo-600 hover:underline dark:text-indigo-400"
@@ -184,7 +184,7 @@ export default function App() {
             >
               <p className="flex-1" data-testid="saved-status">
                 {existing.status === 'open'
-                  ? `In your bucket · saved ${formatAgo(existing.createdAt, now)}`
+                  ? `Open · saved ${formatAgo(existing.createdAt, now)}`
                   : `You ${existing.status === 'done' ? 'finished' : 'discarded'} this${existing.closedAt ? ` on ${formatDate(existing.closedAt)}` : ''}`}
                 {existing.notes.length > 0 &&
                   ` · ${existing.notes.length} note${existing.notes.length === 1 ? '' : 's'}`}
@@ -197,7 +197,7 @@ export default function App() {
                   void openDashboard(`#/task/${existing.id}`).then(() => window.close())
                 }
               >
-                Open in TabBucket →
+                Open in Topicbin →
               </button>
             </div>
           )}

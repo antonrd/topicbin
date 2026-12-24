@@ -53,7 +53,7 @@ export default function App() {
               <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
                 <h1 className="flex items-center gap-2 font-semibold">
                   <img src="/icon/32.png" alt="" className="size-5" />
-                  TabBucket
+                  Topicbin
                   {openTasks && (
                     <span className="text-sm font-normal text-zinc-500">
                       {openTasks.length} open

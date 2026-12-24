@@ -63,23 +63,23 @@ async function saveLink(url: string, title: string) {
 
 export default defineBackground(() => {
   // Browser tests can't press shortcuts or use context menus, so their build exposes the handlers.
-  if (__TABBUCKET_E2E__) Object.assign(globalThis, { __tabbucket: { quickSave, saveLink } });
+  if (__TOPICBIN_E2E__) Object.assign(globalThis, { __topicbin: { quickSave, saveLink } });
 
   browser.runtime.onInstalled.addListener(async () => {
     await browser.contextMenus.removeAll();
     browser.contextMenus.create({
       id: 'save-tab',
-      title: 'Save tab to TabBucket (or open it if already saved)',
+      title: 'Save tab to Topicbin (or open it if already saved)',
       contexts: ['page'],
     });
     browser.contextMenus.create({
       id: 'save-link',
-      title: 'Save link to TabBucket (or open it if already saved)',
+      title: 'Save link to Topicbin (or open it if already saved)',
       contexts: ['link'],
     });
     browser.contextMenus.create({
       id: 'open-dashboard',
-      title: 'Open TabBucket dashboard',
+      title: 'Open Topicbin dashboard',
       contexts: ['action'],
     });
     await browser.alarms.create(BADGE_ALARM, { periodInMinutes: 60 });

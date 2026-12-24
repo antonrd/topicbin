@@ -1,6 +1,6 @@
 import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
-import { db, TabBucketDB } from '@/lib/db';
+import { db, TopicbinDB } from '@/lib/db';
 import { exportData, importData, parseImport } from '@/lib/exportImport';
 import { duplicateGroups, mergeTasks, pickPrimary } from '@/lib/merge';
 import { addNote } from '@/lib/notes';
@@ -142,7 +142,7 @@ describe('one task per page', () => {
 
 describe('v4 upgrade', () => {
   it('merges duplicates left by earlier versions', async () => {
-    const name = 'tabbucket-dedupe-migration-test';
+    const name = 'topicbin-dedupe-migration-test';
     const v3 = new Dexie(name);
     v3.version(1).stores({ tasks: 'id', topics: 'id, order' });
     v3.version(2).stores({
@@ -159,7 +159,7 @@ describe('v4 upgrade', () => {
       ]);
     v3.close();
 
-    const v4 = new TabBucketDB(name);
+    const v4 = new TopicbinDB(name);
     const all = await v4.tasks.toArray();
     expect(all.map((t) => t.id).sort()).toEqual(['new', 'other']);
     expect(all.find((t) => t.id === 'new')?.notes.map((n) => n.text)).toEqual(['kept']);

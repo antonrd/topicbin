@@ -1,7 +1,7 @@
 import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
 import { applyFilters, EMPTY_FILTERS } from '@/entrypoints/dashboard/filters';
-import { db, TabBucketDB } from '@/lib/db';
+import { db, TopicbinDB } from '@/lib/db';
 import { exportData, parseImport } from '@/lib/exportImport';
 import {
   addTags,
@@ -123,7 +123,7 @@ describe('filtering by tags', () => {
 
 describe('schema migration and old exports', () => {
   it('backfills tags when upgrading a v1 database', async () => {
-    const name = 'tabbucket-migration-test';
+    const name = 'topicbin-migration-test';
     const v1 = new Dexie(name);
     v1.version(1).stores({
       tasks: 'id, status, topicId, priority, deadline, lastTouchedAt, normalizedUrl, createdAt',
@@ -132,7 +132,7 @@ describe('schema migration and old exports', () => {
     await v1.table('tasks').add({ id: 'old', url: 'https://a.com', status: 'open' });
     v1.close();
 
-    const v2 = new TabBucketDB(name);
+    const v2 = new TopicbinDB(name);
     expect((await v2.tasks.get('old'))?.tags).toEqual([]);
     expect(await v2.tasks.where('tags').equals('x').count()).toBe(0);
     await v2.delete();

@@ -25,10 +25,12 @@ const DEFAULT_TOPICS: Array<Omit<Topic, 'id'>> = [
   { name: 'Print', color: '#64748b', order: 3 },
 ];
 
-export class TabBucketDB extends Dexie {
+export class TopicbinDB extends Dexie {
   tasks!: EntityTable<Task, 'id'>;
   topics!: EntityTable<Topic, 'id'>;
 
+  // The database keeps the extension's original name, so installs from before the rename keep
+  // their data.
   constructor(name = 'tabbucket') {
     super(name);
     this.version(1).stores({
@@ -79,4 +81,4 @@ export class TabBucketDB extends Dexie {
   }
 }
 
-export const db = new TabBucketDB();
+export const db = new TopicbinDB();

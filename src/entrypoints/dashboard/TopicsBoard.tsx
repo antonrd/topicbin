@@ -8,7 +8,7 @@ import type { Task, Topic } from '@/lib/types';
 import { hostnameOf } from '@/lib/url';
 import { DeleteTopicButton } from './DeleteTopic';
 
-const EXPANDED_KEY = 'tabbucket:topics-expanded';
+const EXPANDED_KEY = 'topicbin:topics-expanded';
 
 function loadExpanded(): Set<string> {
   try {

@@ -85,7 +85,7 @@ const STATUS_STYLES: Record<Task['status'], string> = {
 };
 
 function statusLabel(task: Task) {
-  if (task.status === 'open') return 'In your bucket';
+  if (task.status === 'open') return 'Open';
   const verb = task.status === 'done' ? 'Done' : 'Discarded';
   return task.closedAt ? `${verb} ${formatDate(task.closedAt)}` : verb;
 }
@@ -122,7 +122,7 @@ function Details({
       toast('Merged into the open entry for the same page');
       if (survivor) window.location.replace(`#/task/${survivor.id}`);
     } else {
-      toast('Back in your bucket');
+      toast('Reopened');
     }
   }
 
